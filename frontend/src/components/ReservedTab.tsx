@@ -1,7 +1,7 @@
 import { useCordel } from '../hooks/useCordel'
 import styles from './ReservedTab.module.css'
 
-/** Conteúdo provisório das abas de inspeção (Issues #7 e #8). */
+/** Abertura das abas de inspeção: o que a aba mostra, ou o convite para gerar um cordel. */
 export function ReservedTab({ title, description }: { title: string; description: string }) {
   const { cordel } = useCordel()
   return (
