@@ -1,0 +1,9 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tab[aria-current] {
+  font-weight: 700;
+}
