@@ -1,0 +1,118 @@
+.derivacao {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: 64rem;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--esp-4) var(--esp-6);
+}
+
+.modos {
+  display: flex;
+  gap: var(--esp-1);
+}
+
+.modos button {
+  padding: var(--esp-2) var(--esp-4);
+  border: 0;
+  background: var(--papel);
+  clip-path: var(--corte-a);
+  font: 400 1.375rem/1.2 var(--fonte-titulo);
+  transition: background-color 160ms;
+}
+
+.modos button:last-child {
+  clip-path: var(--corte-b);
+}
+
+.modos button:hover {
+  background: var(--papel-sombra);
+}
+
+.modos button[aria-checked='true'] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.modos button:focus-visible {
+  outline-color: transparent;
+  text-decoration: underline 3px var(--barro);
+  text-underline-offset: 0.15em;
+}
+
+.busca {
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem);
+  gap: var(--esp-1);
+}
+
+.busca label {
+  font: 400 1.25rem/1 var(--fonte-titulo);
+}
+
+/* Mesmo campo do painel de geração: a tira de tinta faz o contorno. */
+.campo {
+  padding: 5px;
+  background: var(--tinta);
+  clip-path: var(--corte-b);
+}
+
+.campo:focus-within {
+  background: var(--barro);
+}
+
+.campo input {
+  display: block;
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  border: 0;
+  border-radius: 0;
+  outline-color: transparent;
+  background: var(--papel);
+  clip-path: var(--corte-linha);
+}
+
+.campo input::placeholder {
+  color: var(--tinta-suave);
+  opacity: 1;
+}
+
+.contagem {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.player {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-2) var(--esp-3);
+  font-size: 0.9375rem;
+}
+
+.legenda > span {
+  margin-left: var(--esp-3);
+}
+
+.legenda > span:first-child {
+  margin-left: 0;
+}
+
+.amostraNovo {
+  padding: 0 0.3em;
+  background: color-mix(in srgb, var(--kraft) 55%, var(--papel));
+}
+
+.legenda .amostraProximo {
+  background: var(--barro);
+}

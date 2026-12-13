@@ -1,0 +1,62 @@
+.faixa {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4) var(--esp-5) var(--esp-5);
+  background: var(--tinta) url('../../assets/sulcos.svg');
+  clip-path: var(--corte-c);
+  color: var(--papel);
+}
+
+.contador {
+  font: 400 1.25rem/1 var(--fonte-titulo);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.contador strong {
+  font-weight: 900;
+  color: var(--kraft);
+}
+
+.regra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-2) var(--esp-3);
+  min-height: 2.5rem;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+/* Na faixa escura a etiqueta se inverte para não sumir. */
+.faixa .lhs {
+  background: var(--barro);
+  font-size: 1.1em;
+}
+
+.seta {
+  color: var(--kraft);
+  font: 900 1.75rem/1 var(--fonte-titulo);
+}
+
+.rhs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-1) var(--esp-2);
+}
+
+.rhs [data-simbolo='nt'] {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.rotulo {
+  font: 400 1.25rem/1 var(--fonte-titulo);
+  color: var(--kraft);
+}
+
+.fim {
+  font-weight: 700;
+  color: var(--kraft);
+}

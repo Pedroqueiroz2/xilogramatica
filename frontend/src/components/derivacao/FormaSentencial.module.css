@@ -1,0 +1,63 @@
+.sombra {
+  filter: var(--sombra-papel);
+}
+
+.forma {
+  position: relative;
+  max-height: min(32rem, 60dvh);
+  overflow-y: auto;
+  padding: var(--esp-4) var(--esp-5);
+  background: var(--papel);
+  clip-path: var(--corte-b);
+  font-size: 1.1875rem;
+  line-height: 1.9;
+  scrollbar-color: var(--tinta-suave) var(--papel-sombra);
+}
+
+.forma[data-complete] {
+  background: var(--papel) url('../../assets/sulcos.svg');
+  background-blend-mode: multiply;
+}
+
+/* Trecho que a última regra colocou no lugar do não-terminal. */
+.novo {
+  padding: 0.15em 0.1em;
+  background: color-mix(in srgb, var(--kraft) 55%, var(--papel));
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: carimbo 420ms var(--saida);
+}
+
+.proximo {
+  background: var(--barro);
+  animation: pulso 1.4s ease-in-out infinite;
+}
+
+.proximo::before {
+  content: '▸ ';
+}
+
+.quebra {
+  color: var(--barro);
+  font-family: var(--fonte-titulo);
+}
+
+@keyframes carimbo {
+  from {
+    background-color: var(--barro);
+  }
+}
+
+@keyframes pulso {
+  50% {
+    background: var(--barro-escuro);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novo,
+  .proximo {
+    animation: none;
+  }
+}

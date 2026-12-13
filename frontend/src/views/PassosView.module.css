@@ -1,0 +1,16 @@
+.shadow {
+  max-width: 44rem;
+  filter: var(--sombra-papel);
+}
+
+.vazio {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-6);
+  background: var(--papel);
+  clip-path: var(--corte-folha);
+}
+
+.vazio h2 {
+  font-size: 2.5rem;
+}

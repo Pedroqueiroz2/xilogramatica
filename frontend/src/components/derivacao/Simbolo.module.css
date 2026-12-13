@@ -1,0 +1,16 @@
+/* Usado também dentro da forma sentencial, por isso inline e sem margens. */
+.naoTerminal {
+  display: inline-block;
+  padding: 0.1em 0.55em 0.2em;
+  background: var(--tinta);
+  clip-path: var(--corte-mini);
+  color: var(--papel);
+  font: 400 0.95em/1.2 var(--fonte-titulo);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.terminal {
+  white-space: pre-wrap;
+}
