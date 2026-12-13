@@ -1,0 +1,25 @@
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border: 2px solid var(--barro);
+  color: var(--barro-escuro);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.notice button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.2em;
+}
+
+.notice button:hover {
+  color: var(--barro);
+}
