@@ -1,0 +1,284 @@
+# ============================================================================
+# XILOGRAMÁTICA — Gramática Base de Literatura de Cordel (GLC)
+# ============================================================================
+# Convenção de nomenclatura dos não-terminais:
+#   - Macroestrutura: <Cordel>, <Titulo>, <Apresentacao>, <Conflito>,
+#                     <Peleja>, <Desfecho>
+#   - Sextilhas ABCBDB por ato e família de rima:
+#       <Apres_Sextilha_FAM>, <Conf_Sextilha_FAM>,
+#       <Pel_Sextilha_FAM>,   <Desf_Sextilha_FAM>
+#     onde FAM pertence a {AO, AR, OR, IA, ER, ADO} (6 famílias de rima).
+#   - Versos de cada sextilha (esquema ABCBDB — exatamente 6 versos):
+#       Linha 1 (A): abertura/transição reutilizável definida neste arquivo
+#                    (<Abertura_Cordel>, <Transicao_Conflito>,
+#                     <Transicao_Peleja>, <Transicao_Desfecho>).
+#       Linha 2 (B1): <Ato_B1_FAM> — rima da família FAM (conjunto 1)
+#       Linha 3 (C):  <Ato_C>      — verso livre narrativo do ato
+#       Linha 4 (B2): <Ato_B2_FAM> — rima da família FAM (conjunto 2, disjunto)
+#       Linha 5 (D):  <Ato_D>      — verso livre narrativo do ato
+#       Linha 6 (B3): <Ato_B3_FAM> — rima da família FAM (conjunto 3, disjunto)
+#   - Versos composicionais do tema: definidos em grammar/temas/<tema>.bnf
+#     combinando léxico temático (<Heroi>, <Antagonista>, <Lugar_*>, etc.)
+#     com os pools disjuntos de terminações (<Rima_FAM_1>, <Rima_FAM_2>, <Rima_FAM_3>).
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. Macroestrutura Narrativa (S = <Cordel>)
+# ----------------------------------------------------------------------------
+<Cordel> ::= <Titulo> "\n\n" <Apresentacao> "\n\n" <Conflito> "\n\n" <Peleja> "\n\n" <Desfecho>
+
+<Apresentacao> ::= <Apres_Sextilha_AO>
+                 | <Apres_Sextilha_AR>
+                 | <Apres_Sextilha_OR>
+                 | <Apres_Sextilha_IA>
+                 | <Apres_Sextilha_ER>
+                 | <Apres_Sextilha_ADO>
+
+<Conflito> ::= <Conf_Sextilha_AO>
+             | <Conf_Sextilha_AR>
+             | <Conf_Sextilha_OR>
+             | <Conf_Sextilha_IA>
+             | <Conf_Sextilha_ER>
+             | <Conf_Sextilha_ADO>
+
+<Peleja> ::= <Pel_Sextilha_AO>
+           | <Pel_Sextilha_AR>
+           | <Pel_Sextilha_OR>
+           | <Pel_Sextilha_IA>
+           | <Pel_Sextilha_ER>
+           | <Pel_Sextilha_ADO>
+
+<Desfecho> ::= <Desf_Sextilha_AO>
+             | <Desf_Sextilha_AR>
+             | <Desf_Sextilha_OR>
+             | <Desf_Sextilha_IA>
+             | <Desf_Sextilha_ER>
+             | <Desf_Sextilha_ADO>
+
+# ----------------------------------------------------------------------------
+# 2. Fórmulas Reutilizáveis de Abertura e Transição (Verso A de cada ato)
+# ----------------------------------------------------------------------------
+<Abertura_Cordel> ::= "Peço licença, " <Vocativo_Leitor>
+                    | "Chegue mais perto, " <Vocativo_Leitor>
+                    | "Preste atenção, " <Vocativo_Leitor>
+                    | "Abra o folheto, " <Vocativo_Leitor>
+                    | "Ouça estes versos, " <Vocativo_Leitor>
+
+<Vocativo_Leitor> ::= "meu amigo"
+                    | "bom ouvinte"
+                    | "companheiro"
+                    | "minha gente"
+                    | "leitor firme"
+
+<Transicao_Conflito> ::= "Mas um dia, " <Marcador_Tempo>
+                       | "Porém logo, " <Marcador_Tempo>
+                       | "Eis que então, " <Marcador_Tempo>
+                       | "De repente, " <Marcador_Tempo>
+
+<Marcador_Tempo> ::= "sem aviso"
+                   | "nesse tempo"
+                   | "na estrada"
+                   | "no terreiro"
+                   | "num instante"
+
+<Transicao_Peleja> ::= "Começou " <Anuncio_Luta>
+                     | "Foi travada " <Anuncio_Luta>
+                     | "Se armou " <Anuncio_Luta>
+                     | "Frente a frente, " <Anuncio_Luta>
+
+<Anuncio_Luta> ::= "a grande luta"
+                 | "a dura prova"
+                 | "a forte peleja"
+                 | "a brava contenda"
+                 | "a longa disputa"
+
+<Transicao_Desfecho> ::= "Quando enfim " <Sinal_Fim>
+                       | "E assim " <Sinal_Fim>
+                       | "Dessa forma " <Sinal_Fim>
+                       | "No final " <Sinal_Fim>
+
+<Sinal_Fim> ::= "passou a prova"
+              | "veio a calma"
+              | "findou a luta"
+              | "caiu a noite"
+              | "brilhou o norte"
+
+# ----------------------------------------------------------------------------
+# 3. Sextilhas da Apresentação (ABCBDB — 6 famílias de rima)
+# ----------------------------------------------------------------------------
+<Apres_Sextilha_AO> ::= <Abertura_Cordel> "\n"
+                        <Apres_B1_AO> "\n"
+                        <Apres_C> "\n"
+                        <Apres_B2_AO> "\n"
+                        <Apres_D> "\n"
+                        <Apres_B3_AO>
+
+<Apres_Sextilha_AR> ::= <Abertura_Cordel> "\n"
+                        <Apres_B1_AR> "\n"
+                        <Apres_C> "\n"
+                        <Apres_B2_AR> "\n"
+                        <Apres_D> "\n"
+                        <Apres_B3_AR>
+
+<Apres_Sextilha_OR> ::= <Abertura_Cordel> "\n"
+                        <Apres_B1_OR> "\n"
+                        <Apres_C> "\n"
+                        <Apres_B2_OR> "\n"
+                        <Apres_D> "\n"
+                        <Apres_B3_OR>
+
+<Apres_Sextilha_IA> ::= <Abertura_Cordel> "\n"
+                        <Apres_B1_IA> "\n"
+                        <Apres_C> "\n"
+                        <Apres_B2_IA> "\n"
+                        <Apres_D> "\n"
+                        <Apres_B3_IA>
+
+<Apres_Sextilha_ER> ::= <Abertura_Cordel> "\n"
+                        <Apres_B1_ER> "\n"
+                        <Apres_C> "\n"
+                        <Apres_B2_ER> "\n"
+                        <Apres_D> "\n"
+                        <Apres_B3_ER>
+
+<Apres_Sextilha_ADO> ::= <Abertura_Cordel> "\n"
+                         <Apres_B1_ADO> "\n"
+                         <Apres_C> "\n"
+                         <Apres_B2_ADO> "\n"
+                         <Apres_D> "\n"
+                         <Apres_B3_ADO>
+
+# ----------------------------------------------------------------------------
+# 4. Sextilhas do Conflito (ABCBDB — 6 famílias de rima)
+# ----------------------------------------------------------------------------
+<Conf_Sextilha_AO> ::= <Transicao_Conflito> "\n"
+                       <Conf_B1_AO> "\n"
+                       <Conf_C> "\n"
+                       <Conf_B2_AO> "\n"
+                       <Conf_D> "\n"
+                       <Conf_B3_AO>
+
+<Conf_Sextilha_AR> ::= <Transicao_Conflito> "\n"
+                       <Conf_B1_AR> "\n"
+                       <Conf_C> "\n"
+                       <Conf_B2_AR> "\n"
+                       <Conf_D> "\n"
+                       <Conf_B3_AR>
+
+<Conf_Sextilha_OR> ::= <Transicao_Conflito> "\n"
+                       <Conf_B1_OR> "\n"
+                       <Conf_C> "\n"
+                       <Conf_B2_OR> "\n"
+                       <Conf_D> "\n"
+                       <Conf_B3_OR>
+
+<Conf_Sextilha_IA> ::= <Transicao_Conflito> "\n"
+                       <Conf_B1_IA> "\n"
+                       <Conf_C> "\n"
+                       <Conf_B2_IA> "\n"
+                       <Conf_D> "\n"
+                       <Conf_B3_IA>
+
+<Conf_Sextilha_ER> ::= <Transicao_Conflito> "\n"
+                       <Conf_B1_ER> "\n"
+                       <Conf_C> "\n"
+                       <Conf_B2_ER> "\n"
+                       <Conf_D> "\n"
+                       <Conf_B3_ER>
+
+<Conf_Sextilha_ADO> ::= <Transicao_Conflito> "\n"
+                        <Conf_B1_ADO> "\n"
+                        <Conf_C> "\n"
+                        <Conf_B2_ADO> "\n"
+                        <Conf_D> "\n"
+                        <Conf_B3_ADO>
+
+# ----------------------------------------------------------------------------
+# 5. Sextilhas da Peleja (ABCBDB — 6 famílias de rima)
+# ----------------------------------------------------------------------------
+<Pel_Sextilha_AO> ::= <Transicao_Peleja> "\n"
+                      <Pel_B1_AO> "\n"
+                      <Pel_C> "\n"
+                      <Pel_B2_AO> "\n"
+                      <Pel_D> "\n"
+                      <Pel_B3_AO>
+
+<Pel_Sextilha_AR> ::= <Transicao_Peleja> "\n"
+                      <Pel_B1_AR> "\n"
+                      <Pel_C> "\n"
+                      <Pel_B2_AR> "\n"
+                      <Pel_D> "\n"
+                      <Pel_B3_AR>
+
+<Pel_Sextilha_OR> ::= <Transicao_Peleja> "\n"
+                      <Pel_B1_OR> "\n"
+                      <Pel_C> "\n"
+                      <Pel_B2_OR> "\n"
+                      <Pel_D> "\n"
+                      <Pel_B3_OR>
+
+<Pel_Sextilha_IA> ::= <Transicao_Peleja> "\n"
+                      <Pel_B1_IA> "\n"
+                      <Pel_C> "\n"
+                      <Pel_B2_IA> "\n"
+                      <Pel_D> "\n"
+                      <Pel_B3_IA>
+
+<Pel_Sextilha_ER> ::= <Transicao_Peleja> "\n"
+                      <Pel_B1_ER> "\n"
+                      <Pel_C> "\n"
+                      <Pel_B2_ER> "\n"
+                      <Pel_D> "\n"
+                      <Pel_B3_ER>
+
+<Pel_Sextilha_ADO> ::= <Transicao_Peleja> "\n"
+                       <Pel_B1_ADO> "\n"
+                       <Pel_C> "\n"
+                       <Pel_B2_ADO> "\n"
+                       <Pel_D> "\n"
+                       <Pel_B3_ADO>
+
+# ----------------------------------------------------------------------------
+# 6. Sextilhas do Desfecho (ABCBDB — 6 famílias de rima)
+# ----------------------------------------------------------------------------
+<Desf_Sextilha_AO> ::= <Transicao_Desfecho> "\n"
+                       <Desf_B1_AO> "\n"
+                       <Desf_C> "\n"
+                       <Desf_B2_AO> "\n"
+                       <Desf_D> "\n"
+                       <Desf_B3_AO>
+
+<Desf_Sextilha_AR> ::= <Transicao_Desfecho> "\n"
+                       <Desf_B1_AR> "\n"
+                       <Desf_C> "\n"
+                       <Desf_B2_AR> "\n"
+                       <Desf_D> "\n"
+                       <Desf_B3_AR>
+
+<Desf_Sextilha_OR> ::= <Transicao_Desfecho> "\n"
+                       <Desf_B1_OR> "\n"
+                       <Desf_C> "\n"
+                       <Desf_B2_OR> "\n"
+                       <Desf_D> "\n"
+                       <Desf_B3_OR>
+
+<Desf_Sextilha_IA> ::= <Transicao_Desfecho> "\n"
+                       <Desf_B1_IA> "\n"
+                       <Desf_C> "\n"
+                       <Desf_B2_IA> "\n"
+                       <Desf_D> "\n"
+                       <Desf_B3_IA>
+
+<Desf_Sextilha_ER> ::= <Transicao_Desfecho> "\n"
+                       <Desf_B1_ER> "\n"
+                       <Desf_C> "\n"
+                       <Desf_B2_ER> "\n"
+                       <Desf_D> "\n"
+                       <Desf_B3_ER>
+
+<Desf_Sextilha_ADO> ::= <Transicao_Desfecho> "\n"
+                        <Desf_B1_ADO> "\n"
+                        <Desf_C> "\n"
+                        <Desf_B2_ADO> "\n"
+                        <Desf_D> "\n"
+                        <Desf_B3_ADO>
