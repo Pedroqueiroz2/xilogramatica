@@ -79,7 +79,7 @@
   background: var(--barro);
 }
 
-[data-status='erro'] {
+.checks [data-status='erro'] {
   color: var(--barro-escuro);
   font-weight: 700;
 }
