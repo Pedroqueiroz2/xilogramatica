@@ -1,0 +1,325 @@
+# ============================================================================
+# XILOGRAMÁTICA — Tema: Tecnologia
+# ============================================================================
+@meta name "Tecnologia"
+@meta description "Computação, internet, algoritmos, inteligência artificial e vida digital em ritmo de cordel."
+@include "../base.bnf"
+
+# ----------------------------------------------------------------------------
+# 1. Título Composicional
+# ----------------------------------------------------------------------------
+<Titulo> ::= "A Peleja de " <Heroi> " contra " <Antagonista>
+           | "A Saga de " <Heroi> " no Reino " <Lugar_Titulo>
+           | "O Desafio de " <Heroi> " diante de " <Antagonista>
+           | "As Aventuras de " <Heroi> " nas Terras " <Lugar_Titulo>
+
+# ----------------------------------------------------------------------------
+# 2. Léxico Composicional da Tecnologia
+# ----------------------------------------------------------------------------
+<Heroi> ::= "Zé do Algoritmo"
+          | "Chico Programador"
+          | "Tonho do Teclado"
+          | "João do Código"
+          | "Biu da Internet"
+
+<Antagonista> ::= "Vírus Malvado"
+                | "Bug Traiçoeiro"
+                | "Robô Tirano"
+                | "Hacker Sombrio"
+                | "Spam Infinito"
+
+<Lugar_Titulo> ::= "do Silício"
+                 | "da Internet"
+                 | "da Nuvem"
+                 | "do Ciberespaço"
+                 | "dos Algoritmos"
+
+<Lugar_Prep> ::= "na rede mundial"
+               | "no servidor central"
+               | "na tela do celular"
+               | "na nuvem digital"
+               | "no mundo virtual"
+
+<Objeto_Heroi> ::= "seu notebook surrado"
+                 | "seu teclado mecânico"
+                 | "seu celular rachado"
+                 | "seu pendrive da sorte"
+                 | "seu fone de ouvido"
+
+<Cenario_Tecnologia> ::= "o brilho azul da tela"
+                       | "o mar de dados sem fim"
+                       | "o labirinto de cabos"
+                       | "a luz do processador"
+                       | "o código sem comentário"
+
+<Qualidade_Heroi> ::= "de lógica afiada"
+                    | "de raciocínio ligeiro"
+                    | "de paciência infinita"
+                    | "de código bem escrito"
+                    | "de mente sempre curiosa"
+
+<Ameaca_Tecnologia> ::= "o vírus mais traiçoeiro"
+                      | "a notícia falsa"
+                      | "a tela azul da morte"
+                      | "o loop infinito"
+                      | "a senha vazada"
+
+<Instrumento_Peleja> ::= "no ritmo do teclado"
+                       | "na força do algoritmo"
+                       | "no clique certeiro"
+                       | "na lógica do programa"
+                       | "no compilar ligeiro"
+
+<Festa_Vitoria> ::= "a live comemorativa"
+                  | "o meme da vitória"
+                  | "o aplauso da internet"
+                  | "a festa no grupo da família"
+                  | "a alegria digital"
+
+# ----------------------------------------------------------------------------
+# 3. Pools Disjuntos de Terminações de Rima (6 famílias x 3 slots)
+# ----------------------------------------------------------------------------
+# Família -AO
+<Rima_AO_1> ::= "mundão" | "sertão" | "rincão" | "torrão"
+<Rima_AO_2> ::= "programação" | "computação" | "conexão" | "inovação"
+<Rima_AO_3> ::= "solução" | "invenção" | "informação" | "revolução"
+
+# Família -AR
+<Rima_AR_1> ::= "programar" | "codificar" | "navegar" | "compilar"
+<Rima_AR_2> ::= "depurar" | "consertar" | "enfrentar" | "derrotar"
+<Rima_AR_3> ::= "conectar" | "transformar" | "compartilhar" | "celebrar"
+
+# Família -OR
+<Rima_OR_1> ::= "programador" | "desenvolvedor" | "inventor" | "pesquisador"
+<Rima_OR_2> ::= "valor" | "vigor" | "fervor" | "rigor"
+<Rima_OR_3> ::= "amor" | "louvor" | "esplendor" | "calor"
+
+# Família -IA
+<Rima_IA_1> ::= "tecnologia" | "engenharia" | "teoria" | "academia"
+<Rima_IA_2> ::= "valentia" | "ousadia" | "maestria" | "energia"
+<Rima_IA_3> ::= "alegria" | "harmonia" | "sintonia" | "euforia"
+
+# Família -ER
+<Rima_ER_1> ::= "aprender" | "saber" | "entender" | "escrever"
+<Rima_ER_2> ::= "defender" | "proteger" | "socorrer" | "atender"
+<Rima_ER_3> ::= "florescer" | "renascer" | "amanhecer" | "acontecer"
+
+# Família -ADO
+<Rima_ADO_1> ::= "afamado" | "respeitado" | "conectado" | "antenado"
+<Rima_ADO_2> ::= "ameaçado" | "hackeado" | "bloqueado" | "travado"
+<Rima_ADO_3> ::= "celebrado" | "lembrado" | "aclamado" | "compartilhado"
+
+# ----------------------------------------------------------------------------
+# 4. Versos Livres Narrativos por Ato (Versos C e D)
+# ----------------------------------------------------------------------------
+<Apres_C> ::= "Que vivia conectado " <Lugar_Prep>
+            | "Conhecido por toda parte " <Lugar_Prep>
+            | "Sempre firme ao encarar " <Cenario_Tecnologia>
+
+<Apres_D> ::= "Carregando " <Objeto_Heroi> " pelo caminho"
+            | "Sendo um homem " <Qualidade_Heroi>
+            | "Respeitado pelo povo " <Lugar_Prep>
+
+<Conf_C> ::= "Espalhando " <Ameaca_Tecnologia> " pela rede"
+           | "Trazendo " <Ameaca_Tecnologia> " sem piedade"
+           | "Derrubando quem estava " <Lugar_Prep>
+
+<Conf_D> ::= "Vendo " <Cenario_Tecnologia> " se apagar"
+           | "Ouvindo o lamento triste " <Lugar_Prep>
+           | "Sem deixar um só arquivo em segurança"
+
+<Pel_C> ::= "Cada comando ressoava " <Instrumento_Peleja>
+          | "O povo todo assistia " <Lugar_Prep>
+          | "Segurando " <Objeto_Heroi> " com firmeza"
+
+<Pel_D> ::= "Mostrando ser um cabra " <Qualidade_Heroi>
+          | "Enquanto " <Antagonista> " perdia o sinal"
+          | "Fazendo tremer " <Cenario_Tecnologia>
+
+<Desf_C> ::= "Espalhou-se " <Festa_Vitoria> " pela rede"
+           | "Renovou-se a esperança " <Lugar_Prep>
+           | "Todo o povo celebrou com " <Festa_Vitoria>
+
+<Desf_D> ::= "Guardando na memória " <Heroi> " valente"
+           | "Pois quem age " <Qualidade_Heroi>
+           | "E até hoje se compartilha " <Festa_Vitoria>
+
+# ----------------------------------------------------------------------------
+# 5. Versos Rimados — ATO 1: Apresentação
+# ----------------------------------------------------------------------------
+<Apres_B1_AO> ::= "Vou falar de " <Heroi> " neste " <Rima_AO_1>
+                | "Nasceu " <Heroi> " lá no " <Rima_AO_1>
+<Apres_B2_AO> ::= "Que entendia de " <Rima_AO_2>
+                | "Apaixonado por " <Rima_AO_2>
+<Apres_B3_AO> ::= "Fazendo de cada linha uma " <Rima_AO_3>
+                | "Levando pra todo canto a " <Rima_AO_3>
+
+<Apres_B1_AR> ::= "Nasceu " <Heroi> " feito pra " <Rima_AR_1>
+                | "Aprendeu " <Heroi> " cedo a " <Rima_AR_1>
+<Apres_B2_AR> ::= "Todo bug era fácil de " <Rima_AR_2>
+                | "Pronto pra qualquer defeito " <Rima_AR_2>
+<Apres_B3_AR> ::= "Querendo o mundo inteiro " <Rima_AR_3>
+                | "Com seu código a " <Rima_AR_3>
+
+<Apres_B1_OR> ::= "Trago a saga de " <Heroi> ", bom " <Rima_OR_1>
+                | "Eis a vida de " <Heroi> ", grande " <Rima_OR_1>
+<Apres_B2_OR> ::= "Que programava com " <Rima_OR_2>
+                | "Homem raro de talento e " <Rima_OR_2>
+<Apres_B3_OR> ::= "Recebendo da sua gente o " <Rima_OR_3>
+                | "Dedicando à sua tela o seu " <Rima_OR_3>
+
+<Apres_B1_IA> ::= "Vou narrar de " <Heroi> " a " <Rima_IA_1>
+                | "Se falava de " <Heroi> " na " <Rima_IA_1>
+<Apres_B2_IA> ::= "Pois mostrava a cada linha " <Rima_IA_2>
+                | "Programava com " <Rima_IA_2>
+<Apres_B3_IA> ::= "Espalhando pela rede " <Rima_IA_3>
+                | "Trazendo à comunidade " <Rima_IA_3>
+
+<Apres_B1_ER> ::= "Gostava " <Heroi> " de " <Rima_ER_1>
+                | "Desde menino quis " <Heroi> " " <Rima_ER_1>
+<Apres_B2_ER> ::= "Os usuários da rede " <Rima_ER_2>
+                | "Os dados de sua gente " <Rima_ER_2>
+<Apres_B3_ER> ::= "Vendo a ideia no papel " <Rima_ER_3>
+                | "Vendo o projeto " <Rima_ER_3>
+
+<Apres_B1_ADO> ::= "Era " <Heroi> " um cabra " <Rima_ADO_1>
+                 | "Foi " <Heroi> " na rede " <Rima_ADO_1>
+<Apres_B2_ADO> ::= "Nunca desistia estando " <Rima_ADO_2>
+                 | "Mesmo com o sistema " <Rima_ADO_2>
+<Apres_B3_ADO> ::= "Pelo povo do nordeste " <Rima_ADO_3>
+                 | "Em mil versos de folheto " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 6. Versos Rimados — ATO 2: Conflito
+# ----------------------------------------------------------------------------
+<Conf_B1_AO> ::= "Surgiu " <Antagonista> " nesse " <Rima_AO_1>
+               | "Invadiu " <Antagonista> " o " <Rima_AO_1>
+<Conf_B2_AO> ::= "Corrompendo toda a " <Rima_AO_2>
+               | "Derrubando a " <Rima_AO_2>
+<Conf_B3_AO> ::= "Quis roubar do nosso povo a " <Rima_AO_3>
+               | "Escondendo de todos a " <Rima_AO_3>
+
+<Conf_B1_AR> ::= "Quis " <Antagonista> " impedir de " <Rima_AR_1>
+               | "Não deixava ninguém " <Rima_AR_1>
+<Conf_B2_AR> ::= "Difícil de " <Rima_AR_2>
+               | "E jurou que " <Heroi> " não ia " <Rima_AR_2>
+<Conf_B3_AR> ::= "Sem deixar ninguém mais " <Rima_AR_3>
+               | "Nem um sinal pra " <Rima_AR_3>
+
+<Conf_B1_OR> ::= "Afrontou " <Antagonista> " o " <Rima_OR_1>
+               | "Ameaçou " <Antagonista> " o " <Rima_OR_1>
+<Conf_B2_OR> ::= "Desafiando a sua lógica e " <Rima_OR_2>
+               | "Duvidando do seu brio e " <Rima_OR_2>
+<Conf_B3_OR> ::= "Apagando da rede o " <Rima_OR_3>
+               | "Desprezando da sua gente o " <Rima_OR_3>
+
+<Conf_B1_IA> ::= "Quis " <Antagonista> " dominar a " <Rima_IA_1>
+               | "Zombou " <Antagonista> " da " <Rima_IA_1>
+<Conf_B2_IA> ::= "Provocando de " <Heroi> " a " <Rima_IA_2>
+               | "Testando do nosso herói a " <Rima_IA_2>
+<Conf_B3_IA> ::= "E tentou roubar do povo a " <Rima_IA_3>
+               | "Destruindo na rede a " <Rima_IA_3>
+
+<Conf_B1_ER> ::= "Quis " <Antagonista> " proibir de " <Rima_ER_1>
+               | "Ninguém mais podia " <Rima_ER_1>
+<Conf_B2_ER> ::= "Mas " <Heroi> " jurou o povo " <Rima_ER_2>
+               | "E " <Heroi> " saiu pra os seus " <Rima_ER_2>
+<Conf_B3_ER> ::= "Antes mesmo de a paz " <Rima_ER_3>
+               | "Para a rede outra vez " <Rima_ER_3>
+
+<Conf_B1_ADO> ::= "Afrontou o cabra tão " <Rima_ADO_1>
+                | "Quis derrubar o herói " <Rima_ADO_1>
+<Conf_B2_ADO> ::= "Ficando o mundo inteiro " <Rima_ADO_2>
+                | "Deixando cada aparelho " <Rima_ADO_2>
+<Conf_B3_ADO> ::= "Sem saber que o bem seria " <Rima_ADO_3>
+                | "Antes de o nosso herói ser " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 7. Versos Rimados — ATO 3: Peleja
+# ----------------------------------------------------------------------------
+<Pel_B1_AO> ::= "Tremeu forte a rede do " <Rima_AO_1>
+              | "Ecoou o desafio pelo " <Rima_AO_1>
+<Pel_B2_AO> ::= "Com " <Heroi> " lutando com " <Rima_AO_2>
+              | "Cada linha carregada de " <Rima_AO_2>
+<Pel_B3_AO> ::= "E o mal não resistiu à " <Rima_AO_3>
+              | "Dobrou-se " <Antagonista> " à " <Rima_AO_3>
+
+<Pel_B1_AR> ::= "Entrou " <Heroi> " disposto a " <Rima_AR_1>
+              | "Viu-se " <Heroi> " sem parar de " <Rima_AR_1>
+<Pel_B2_AR> ::= "Pronto pra " <Antagonista> " " <Rima_AR_2>
+              | "Linha a linha a " <Rima_AR_2>
+<Pel_B3_AR> ::= "Fazendo a rede inteira " <Rima_AR_3>
+              | "Dando ao povo o que " <Rima_AR_3>
+
+<Pel_B1_OR> ::= "Não tremeu nem um segundo o " <Rima_OR_1>
+              | "Respondeu à altura o " <Rima_OR_1>
+<Pel_B2_OR> ::= "Rebatendo cada ataque com " <Rima_OR_2>
+              | "Demonstrando na peleja o " <Rima_OR_2>
+<Pel_B3_OR> ::= "Arrancando da plateia o " <Rima_OR_3>
+              | "Conquistando na rede o " <Rima_OR_3>
+
+<Pel_B1_IA> ::= "Brilhou naquela tela a " <Rima_IA_1>
+              | "Fez " <Heroi> " da peleja " <Rima_IA_1>
+<Pel_B2_IA> ::= "Superando o inimigo em " <Rima_IA_2>
+              | "Desarmando " <Antagonista> " com " <Rima_IA_2>
+<Pel_B3_IA> ::= "Devolvendo à rede a " <Rima_IA_3>
+              | "Trazendo de volta a " <Rima_IA_3>
+
+<Pel_B1_ER> ::= "Mostrou " <Heroi> " o que é " <Rima_ER_1>
+              | "Entrou " <Heroi> " com gana de " <Rima_ER_1>
+<Pel_B2_ER> ::= "Com firmeza o seu povo " <Rima_ER_2>
+              | "Disposto a sua rede " <Rima_ER_2>
+<Pel_B3_ER> ::= "Fazendo a esperança enfim " <Rima_ER_3>
+              | "Vendo o novo tempo ali " <Rima_ER_3>
+
+<Pel_B1_ADO> ::= "Mostrou " <Heroi> " porque é " <Rima_ADO_1>
+               | "Brilhou " <Heroi> " firme e " <Rima_ADO_1>
+<Pel_B2_ADO> ::= "Mesmo estando na peleja " <Rima_ADO_2>
+               | "Com o teclado " <Rima_ADO_2>
+<Pel_B3_ADO> ::= "E saiu daquele duelo " <Rima_ADO_3>
+               | "Pela rede inteira " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 8. Versos Rimados — ATO 4: Desfecho e Moral
+# ----------------------------------------------------------------------------
+<Desf_B1_AO> ::= "Voltou a paz para o nosso " <Rima_AO_1>
+               | "Voltou o sinal pro " <Rima_AO_1>
+<Desf_B2_AO> ::= "Com mais ciência e " <Rima_AO_2>
+               | "Celebrando a nova " <Rima_AO_2>
+<Desf_B3_AO> ::= "Que este folheto nos deixe a " <Rima_AO_3>
+               | "Pois todo cordel é viva " <Rima_AO_3>
+
+<Desf_B1_AR> ::= "Pôde o povo em liberdade " <Rima_AR_1>
+               | "Voltou a gente a " <Rima_AR_1>
+<Desf_B2_AR> ::= "Sabendo que unido pode " <Rima_AR_2>
+               | "Que todo bug se pode " <Rima_AR_2>
+<Desf_B3_AR> ::= "Pra vitória de " <Heroi> " " <Rima_AR_3>
+               | "Com a rede a " <Rima_AR_3>
+
+<Desf_B1_OR> ::= "Ficou na história o nome do " <Rima_OR_1>
+               | "Brilhou pra sempre o bravo " <Rima_OR_1>
+<Desf_B2_OR> ::= "Ensinando que vence o " <Rima_OR_2>
+               | "Que o justo prevalece em " <Rima_OR_2>
+<Desf_B3_OR> ::= "E o cordel se encerra em " <Rima_OR_3>
+               | "Cantando a vida com fé e " <Rima_OR_3>
+
+<Desf_B1_IA> ::= "Ecoou pela rede a " <Rima_IA_1>
+               | "Ficou gravada em verso e " <Rima_IA_1>
+<Desf_B2_IA> ::= "A lição de coragem e " <Rima_IA_2>
+               | "De quem vence o mal com " <Rima_IA_2>
+<Desf_B3_IA> ::= "E termina este folheto em " <Rima_IA_3>
+               | "Deixando ao leitor paz e " <Rima_IA_3>
+
+<Desf_B1_ER> ::= "Voltou o povo em paz a " <Rima_ER_1>
+               | "Pôde a criançada " <Rima_ER_1>
+<Desf_B2_ER> ::= "Sabendo os seus dados " <Rima_ER_2>
+               | "Ensinando o povo a se " <Rima_ER_2>
+<Desf_B3_ER> ::= "Vendo a cultura do povo " <Rima_ER_3>
+               | "Fazendo a esperança no chão " <Rima_ER_3>
+
+<Desf_B1_ADO> ::= "Ficou " <Heroi> " pra sempre " <Rima_ADO_1>
+                | "Segue " <Heroi> " na rede " <Rima_ADO_1>
+<Desf_B2_ADO> ::= "Nunca mais o povo foi " <Rima_ADO_2>
+                | "Sem que ninguém fosse ali " <Rima_ADO_2>
+<Desf_B3_ADO> ::= "E este cordel será sempre " <Rima_ADO_3>
+                | "Em toda feira do norte " <Rima_ADO_3>
