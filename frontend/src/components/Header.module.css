@@ -1,9 +1,86 @@
-.tabs {
+.header {
+  position: relative;
+  background: var(--tinta) url('../assets/sulcos.svg');
+  color: var(--papel);
+}
+
+/* Borda inferior irregular, como a lateral de uma matriz de madeira. */
+.header::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 16px;
+  background: url('../assets/borda.svg') repeat-x;
+  pointer-events: none;
+}
+
+.inner {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--esp-3) var(--esp-6);
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: var(--esp-4) clamp(1rem, 3vw, 2.5rem) var(--esp-2);
+}
+
+.brand {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 0.9;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--esp-1);
+  flex-wrap: wrap;
+}
+
+.tab {
+  flex: none;
+  padding: var(--esp-2) var(--esp-3);
+  color: var(--papel);
+  font: 400 1.25rem/1.2 var(--fonte-titulo);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.tab:hover {
+  text-decoration: underline;
+}
+
+.tab:focus-visible {
+  outline-color: var(--papel);
+  outline-offset: -3px;
 }
 
 .tab[aria-current] {
-  font-weight: 700;
+  background: var(--papel);
+  color: var(--tinta);
+  clip-path: var(--corte);
+  text-decoration: none;
+}
+
+.tab[aria-current]:focus-visible {
+  outline-color: var(--barro);
+}
+
+.mock {
+  padding: var(--esp-1) var(--esp-4);
+  background: var(--barro);
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 48rem) {
+  .tab {
+    padding-inline: var(--esp-2);
+    font-size: 1.125rem;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
 }

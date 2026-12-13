@@ -1,0 +1,30 @@
+/* Identidade visual compartilhada por todas as abas. */
+:root {
+  /* Cores */
+  --tinta: #17120d;
+  --tinta-suave: #4d3f2e;
+  --papel: #f3e6c9;
+  --papel-sombra: #e6d3ab;
+  --kraft: #c59c67;
+  --barro: #9b2d17;
+  --barro-escuro: #7a2010;
+
+  /* Fontes */
+  --fonte-titulo: 'Londrina Solid', 'Arial Narrow', sans-serif;
+  --fonte-texto: 'Averia Serif Libre', Georgia, serif;
+
+  /* Espaçamentos */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+
+  /* Contorno torto, como corte feito à mão */
+  --corte: polygon(0.6% 3%, 34% 0, 99.4% 2%, 100% 55%, 99% 98%, 52% 100%, 0.4% 97%, 0 46%);
+
+  --sombra-papel: 0 2px 3px rgb(60 34 8 / 28%), 0 18px 36px -14px rgb(60 34 8 / 55%);
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
