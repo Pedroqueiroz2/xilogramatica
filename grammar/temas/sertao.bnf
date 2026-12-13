@@ -1,0 +1,325 @@
+# ============================================================================
+# XILOGRAMÁTICA — Tema Modelo: Sertão
+# ============================================================================
+@meta name "Sertão"
+@meta description "Histórias de vaqueiros, cantadores, seca, coragem e peleja no sertão nordestino."
+@include "../base.bnf"
+
+# ----------------------------------------------------------------------------
+# 1. Título Composicional
+# ----------------------------------------------------------------------------
+<Titulo> ::= "A Peleja de " <Heroi> " contra " <Antagonista>
+           | "A Saga de " <Heroi> " nas Terras " <Lugar_Titulo>
+           | "O Desafio de " <Heroi> " diante de " <Antagonista>
+           | "O Valente " <Heroi> " no Reino " <Lugar_Titulo>
+
+# ----------------------------------------------------------------------------
+# 2. Léxico Composicional do Sertão
+# ----------------------------------------------------------------------------
+<Heroi> ::= "Zé Vaqueiro"
+          | "Chico da Viola"
+          | "Pedro do Cariri"
+          | "Tonho Cantador"
+          | "João do Juazeiro"
+
+<Antagonista> ::= "Coronel Carranca"
+                | "Major Seca-Brava"
+                | "Cabo Trovão"
+                | "Zé do Cangaço"
+                | "Satanás do Agreste"
+
+<Lugar_Titulo> ::= "do Sertão"
+                 | "do Cariri"
+                 | "da Caatinga"
+                 | "do Pajeú"
+                 | "do Semiárido"
+
+<Lugar_Prep> ::= "no Cariri"
+               | "na caatinga"
+               | "no Pajeú"
+               | "no serrote"
+               | "no juazeiro"
+
+<Objeto_Heroi> ::= "seu gibão de couro"
+                 | "seu chapéu de palha"
+                 | "sua viola de pinho"
+                 | "seu alforje antigo"
+                 | "seu candeeiro aceso"
+
+<Cenario_Sertao> ::= "o mandacaru florido"
+                   | "o açude ressecado"
+                   | "o chão de barro rachado"
+                   | "o vento quente do norte"
+                   | "o céu de brasa e poeira"
+
+<Qualidade_Heroi> ::= "de alma firme e leal"
+                    | "de palavra verdadeira"
+                    | "de peito aberto e valente"
+                    | "de coragem sem medida"
+                    | "de fé viva e constante"
+
+<Ameaca_Sertao> ::= "a seca brava e cruel"
+                  | "a injustiça sem freio"
+                  | "o medo silencioso"
+                  | "a ganância desmedida"
+                  | "a sombra da tirania"
+
+<Instrumento_Peleja> ::= "no ponteio da viola"
+                       | "no verso improvisado"
+                       | "na força da sua palavra"
+                       | "no ritmo do pandeiro"
+                       | "no grito da sua coragem"
+
+<Festa_Vitoria> ::= "o repique da sanfona"
+                  | "a alegria sincera"
+                  | "o canto do sertanejo"
+                  | "a festança animada"
+                  | "o canto livre do povo"
+
+# ----------------------------------------------------------------------------
+# 3. Pools Disjuntos de Terminações de Rima (6 famílias x 3 slots)
+# ----------------------------------------------------------------------------
+# Família -AO
+<Rima_AO_1> ::= "sertão" | "chão" | "rincão" | "verão"
+<Rima_AO_2> ::= "coração" | "devoção" | "paixão" | "emoção"
+<Rima_AO_3> ::= "canção" | "tradição" | "lição" | "razão"
+
+# Família -AR
+<Rima_AR_1> ::= "caminhar" | "cantar" | "lutar" | "sonhar"
+<Rima_AR_2> ::= "enfrentar" | "suportar" | "desafiar" | "superar"
+<Rima_AR_3> ::= "celebrar" | "triunfar" | "brilhar" | "eternizar"
+
+# Família -OR
+<Rima_OR_1> ::= "cantador" | "lavrador" | "trovador" | "sonhador"
+<Rima_OR_2> ::= "valor" | "vigor" | "ardor" | "destemor"
+<Rima_OR_3> ::= "amor" | "esplendor" | "louvor" | "favor"
+
+# Família -IA
+<Rima_IA_1> ::= "cantoria" | "poesia" | "melodia" | "sinfonia"
+<Rima_IA_2> ::= "valentia" | "ousadia" | "energia" | "garantia"
+<Rima_IA_3> ::= "alegria" | "harmonia" | "companhia" | "fantasia"
+
+# Família -ER
+<Rima_ER_1> ::= "viver" | "saber" | "crescer" | "aprender"
+<Rima_ER_2> ::= "vencer" | "defender" | "proteger" | "merecer"
+<Rima_ER_3> ::= "florescer" | "renascer" | "amanhecer" | "resplandecer"
+
+# Família -ADO
+<Rima_ADO_1> ::= "afamado" | "respeitado" | "inspirado" | "estimado"
+<Rima_ADO_2> ::= "desafiado" | "ameaçado" | "cercado" | "provocado"
+<Rima_ADO_3> ::= "coroado" | "celebrado" | "consagrado" | "lembrado"
+
+# ----------------------------------------------------------------------------
+# 4. Versos Livres Narrativos por Ato (Versos C e D)
+# ----------------------------------------------------------------------------
+<Apres_C> ::= "Que vivia com orgulho " <Lugar_Prep>
+            | "Conhecido por toda parte " <Lugar_Prep>
+            | "Sempre firme ao atravessar " <Cenario_Sertao>
+
+<Apres_D> ::= "Carregando " <Objeto_Heroi> " pelo caminho"
+            | "Sendo um homem " <Qualidade_Heroi>
+            | "Respeitado pelo povo " <Lugar_Prep>
+
+<Conf_C> ::= "Espalhando " <Ameaca_Sertao> " pela vila"
+           | "Trazendo " <Ameaca_Sertao> " sem piedade"
+           | "Castigando quem morava " <Lugar_Prep>
+
+<Conf_D> ::= "Vendo " <Cenario_Sertao> " na jornada"
+           | "Ouvindo o lamento triste " <Lugar_Prep>
+           | "Sem deixar descanso nem sombra na estrada"
+
+<Pel_C> ::= "Cada golpe ressoava " <Instrumento_Peleja>
+          | "O povo todo assistia " <Lugar_Prep>
+          | "Segurando " <Objeto_Heroi> " com firmeza"
+
+<Pel_D> ::= "Mostrando ser um cabra " <Qualidade_Heroi>
+          | "Enquanto " <Antagonista> " perdia o compasso"
+          | "Fazendo tremer " <Cenario_Sertao>
+
+<Desf_C> ::= "Espalhou-se " <Festa_Vitoria> " pela praça"
+           | "Renovou-se a esperança " <Lugar_Prep>
+           | "Todo o povo celebrou " <Festa_Vitoria>
+
+<Desf_D> ::= "Guardando na memória " <Heroi> " valente"
+           | "Pois quem age " <Qualidade_Heroi>
+           | "E até hoje se celebra " <Festa_Vitoria>
+
+# ----------------------------------------------------------------------------
+# 5. Versos Rimados — ATO 1: Apresentação
+# ----------------------------------------------------------------------------
+<Apres_B1_AO> ::= "Pra falar de " <Heroi> " nesse " <Rima_AO_1>
+                | "Vou contar de " <Heroi> " neste " <Rima_AO_1>
+<Apres_B2_AO> ::= "Que levava fé demais e " <Rima_AO_2>
+                | "Sempre cheio de coragem e " <Rima_AO_2>
+<Apres_B3_AO> ::= "Transformando sua sina em " <Rima_AO_3>
+                | "Sustentando com orgulho a " <Rima_AO_3>
+
+<Apres_B1_AR> ::= "Veja " <Heroi> " disposto a " <Rima_AR_1>
+                | "Nasceu " <Heroi> " feito pra " <Rima_AR_1>
+<Apres_B2_AR> ::= "Pronto sempre para tudo " <Rima_AR_2>
+                | "Com firmeza pra o destino " <Rima_AR_2>
+<Apres_B3_AR> ::= "Fazendo o nome do povo " <Rima_AR_3>
+                | "Para sua linda história " <Rima_AR_3>
+
+<Apres_B1_OR> ::= "Trago a saga de " <Heroi> ", bom " <Rima_OR_1>
+                | "Eis a vida de " <Heroi> ", grande " <Rima_OR_1>
+<Apres_B2_OR> ::= "Homem raro de coragem e " <Rima_OR_2>
+                | "Que mantinha no seu peito o " <Rima_OR_2>
+<Apres_B3_OR> ::= "Dedicando à sua terra " <Rima_OR_3>
+                | "Recebendo da sua gente o " <Rima_OR_3>
+
+<Apres_B1_IA> ::= "Vou narrar de " <Heroi> " a " <Rima_IA_1>
+                | "Se escutava de " <Heroi> " a " <Rima_IA_1>
+<Apres_B2_IA> ::= "Pois mostrava a cada passo " <Rima_IA_2>
+                | "Nunca falta no seu sangue " <Rima_IA_2>
+<Apres_B3_IA> ::= "Espalhando pela terra " <Rima_IA_3>
+                | "Trazendo ao povo sofrido " <Rima_IA_3>
+
+<Apres_B1_ER> ::= "Aprendeu " <Heroi> " cedo a " <Rima_ER_1>
+                | "Desde moço quis " <Heroi> " bem " <Rima_ER_1>
+<Apres_B2_ER> ::= "Sua honra e sua terra " <Rima_ER_2>
+                | "Para os fracos e humildes " <Rima_ER_2>
+<Apres_B3_ER> ::= "Vendo o verde na caatinga " <Rima_ER_3>
+                | "Cada dia ao novo sol " <Rima_ER_3>
+
+<Apres_B1_ADO> ::= "Era " <Heroi> " um cabra " <Rima_ADO_1>
+                 | "Foi " <Heroi> " nesse chão " <Rima_ADO_1>
+<Apres_B2_ADO> ::= "Nunca foi por covardia " <Rima_ADO_2>
+                 | "Mesmo quando pelo sol " <Rima_ADO_2>
+<Apres_B3_ADO> ::= "Pelo povo do nordeste " <Rima_ADO_3>
+                 | "Em mil versos de folheto " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 6. Versos Rimados — ATO 2: Conflito
+# ----------------------------------------------------------------------------
+<Conf_B1_AO> ::= "Surgiu " <Antagonista> " nesse " <Rima_AO_1>
+               | "Chegou " <Antagonista> " pelo " <Rima_AO_1>
+<Conf_B2_AO> ::= "Sem ter pena, sem bondade nem " <Rima_AO_2>
+               | "Afrontando quem guardava " <Rima_AO_2>
+<Conf_B3_AO> ::= "Quis calar do nosso povo a " <Rima_AO_3>
+               | "Desprezando a lei antiga e a " <Rima_AO_3>
+
+<Conf_B1_AR> ::= "Veio " <Antagonista> " pronto pra " <Rima_AR_1>
+               | "Quis " <Antagonista> " impedir de " <Rima_AR_1>
+<Conf_B2_AR> ::= "E jurou que " <Heroi> " ia " <Rima_AR_2>
+               | "Pois mandou toda a cidade " <Rima_AR_2>
+<Conf_B3_AR> ::= "Sem deixar a esperança " <Rima_AR_3>
+               | "Acreditando que iria " <Rima_AR_3>
+
+<Conf_B1_OR> ::= "Afrontou " <Antagonista> " o " <Rima_OR_1>
+               | "Ameaçou " <Antagonista> " o " <Rima_OR_1>
+<Conf_B2_OR> ::= "Desafiando a sua força e " <Rima_OR_2>
+               | "Duvidando do seu brio e " <Rima_OR_2>
+<Conf_B3_OR> ::= "Desprezando da sua gente o " <Rima_OR_3>
+               | "Sem guardar por sua terra algum " <Rima_OR_3>
+
+<Conf_B1_IA> ::= "Quis " <Antagonista> " calar a " <Rima_IA_1>
+               | "Zombou " <Antagonista> " da " <Rima_IA_1>
+<Conf_B2_IA> ::= "Provocando de " <Heroi> " a " <Rima_IA_2>
+               | "Testando do nosso herói a " <Rima_IA_2>
+<Conf_B3_IA> ::= "E tentou roubar do povo a " <Rima_IA_3>
+               | "Destruindo na cidade a " <Rima_IA_3>
+
+<Conf_B1_ER> ::= "Quis " <Antagonista> " proibir de " <Rima_ER_1>
+               | "Impediu o povo livre de " <Rima_ER_1>
+<Conf_B2_ER> ::= "Mas " <Heroi> " se ergueu pra " <Rima_ER_2>
+               | "E " <Heroi> " jurou tudo " <Rima_ER_2>
+<Conf_B3_ER> ::= "Para a paz naquele chão " <Rima_ER_3>
+               | "Antes mesmo de o sertão " <Rima_ER_3>
+
+<Conf_B1_ADO> ::= "Afrontou o cabra tão " <Rima_ADO_1>
+                | "Quis derrubar o herói " <Rima_ADO_1>
+<Conf_B2_ADO> ::= "Sendo então por tirania " <Rima_ADO_2>
+                | "Por " <Antagonista> " logo " <Rima_ADO_2>
+<Conf_B3_ADO> ::= "Sem saber que o bem seria " <Rima_ADO_3>
+                | "Antes de o nosso herói ser " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 7. Versos Rimados — ATO 3: Peleja
+# ----------------------------------------------------------------------------
+<Pel_B1_AO> ::= "Tremeu forte a poeira do " <Rima_AO_1>
+              | "Ecoou o desafio pelo " <Rima_AO_1>
+<Pel_B2_AO> ::= "Com " <Heroi> " lutando de " <Rima_AO_2>
+              | "Cada verso explodindo em " <Rima_AO_2>
+<Pel_B3_AO> ::= "E o mal não resistiu à " <Rima_AO_3>
+              | "Dobrou-se " <Antagonista> " à " <Rima_AO_3>
+
+<Pel_B1_AR> ::= "Viu-se " <Heroi> " sem medo de " <Rima_AR_1>
+              | "Entrou " <Heroi> " disposto a " <Rima_AR_1>
+<Pel_B2_AR> ::= "Sem recuar um só passo ao " <Rima_AR_2>
+              | "Pronto pra " <Antagonista> " " <Rima_AR_2>
+<Pel_B3_AR> ::= "Até ver a sua rima " <Rima_AR_3>
+              | "E na frente da plateia " <Rima_AR_3>
+
+<Pel_B1_OR> ::= "Não tremeu nem um segundo o " <Rima_OR_1>
+              | "Respondeu à altura o " <Rima_OR_1>
+<Pel_B2_OR> ::= "Rebatendo cada ataque com " <Rima_OR_2>
+              | "Demonstrando na peleja o " <Rima_OR_2>
+<Pel_B3_OR> ::= "Arrancando da plateia o " <Rima_OR_3>
+              | "Conquistando sob o sol o " <Rima_OR_3>
+
+<Pel_B1_IA> ::= "Retumbou naquela praça a " <Rima_IA_1>
+              | "Fez " <Heroi> " da peleja " <Rima_IA_1>
+<Pel_B2_IA> ::= "Superando o inimigo em " <Rima_IA_2>
+              | "Desarmando " <Antagonista> " em " <Rima_IA_2>
+<Pel_B3_IA> ::= "E a plateia vibrou de " <Rima_IA_3>
+              | "Devolvendo ao terreiro a " <Rima_IA_3>
+
+<Pel_B1_ER> ::= "Mostrou " <Heroi> " sua força ao " <Rima_ER_1>
+              | "Entrou " <Heroi> " com gana de " <Rima_ER_1>
+<Pel_B2_ER> ::= "Com firmeza e peito aberto a " <Rima_ER_2>
+              | "Disposto a sua honra " <Rima_ER_2>
+<Pel_B3_ER> ::= "Fazendo a esperança enfim " <Rima_ER_3>
+              | "Vendo o novo tempo ali " <Rima_ER_3>
+
+<Pel_B1_ADO> ::= "Mostrou " <Heroi> " porque é " <Rima_ADO_1>
+               | "Brilhou " <Heroi> " firme e " <Rima_ADO_1>
+<Pel_B2_ADO> ::= "Mesmo estando na peleja " <Rima_ADO_2>
+               | "Por " <Antagonista> " sendo " <Rima_ADO_2>
+<Pel_B3_ADO> ::= "E saiu daquele duelo " <Rima_ADO_3>
+               | "Pelo povo ali presente " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 8. Versos Rimados — ATO 4: Desfecho e Moral
+# ----------------------------------------------------------------------------
+<Desf_B1_AO> ::= "Voltou a paz para o nosso " <Rima_AO_1>
+               | "Choveu fartura sobre este " <Rima_AO_1>
+<Desf_B2_AO> ::= "Com gratidão, fé firme e " <Rima_AO_2>
+               | "Cantando juntos em pura " <Rima_AO_2>
+<Desf_B3_AO> ::= "Que este folheto nos deixe a " <Rima_AO_3>
+               | "Pois todo cordel é viva " <Rima_AO_3>
+
+<Desf_B1_AR> ::= "Pôde o povo em liberdade " <Rima_AR_1>
+               | "Voltou o sertão inteiro a " <Rima_AR_1>
+<Desf_B2_AR> ::= "Sabendo que unido pode " <Rima_AR_2>
+               | "Que a coragem faz tudo " <Rima_AR_2>
+<Desf_B3_AR> ::= "Pra vitória de " <Heroi> " " <Rima_AR_3>
+               | "Fazendo esta história " <Rima_AR_3>
+
+<Desf_B1_OR> ::= "Ficou na história o nome do " <Rima_OR_1>
+               | "Brilhou pra sempre o bravo " <Rima_OR_1>
+<Desf_B2_OR> ::= "Ensinando que vence o " <Rima_OR_2>
+               | "Que o justo prevalece em " <Rima_OR_2>
+<Desf_B3_OR> ::= "E o cordel se encerra em " <Rima_OR_3>
+               | "Cantando a vida com fé e " <Rima_OR_3>
+
+<Desf_B1_IA> ::= "Ecoou pelo nordeste a " <Rima_IA_1>
+               | "Ficou gravada em verso e " <Rima_IA_1>
+<Desf_B2_IA> ::= "A lição de coragem e " <Rima_IA_2>
+               | "De quem vence o mal com " <Rima_IA_2>
+<Desf_B3_IA> ::= "E termina este folheto em " <Rima_IA_3>
+               | "Deixando ao leitor paz e " <Rima_IA_3>
+
+<Desf_B1_ER> ::= "Aprendeu toda a gente a bem " <Rima_ER_1>
+               | "Voltou o povo em paz a " <Rima_ER_1>
+<Desf_B2_ER> ::= "Sabendo o bem e o justo " <Rima_ER_2>
+               | "Mostrando que a coragem faz " <Rima_ER_2>
+<Desf_B3_ER> ::= "Vendo a cultura do povo " <Rima_ER_3>
+               | "Fazendo a esperança no chão " <Rima_ER_3>
+
+<Desf_B1_ADO> ::= "Ficou " <Heroi> " pra sempre " <Rima_ADO_1>
+                | "Segue " <Heroi> " no povo " <Rima_ADO_1>
+<Desf_B2_ADO> ::= "Nunca mais o sertão foi " <Rima_ADO_2>
+                | "Sem que o justo fosse ali " <Rima_ADO_2>
+<Desf_B3_ADO> ::= "E este cordel será sempre " <Rima_ADO_3>
+                | "Em toda feira do norte " <Rima_ADO_3>
