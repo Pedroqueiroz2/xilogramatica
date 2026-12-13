@@ -3,7 +3,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  box-shadow: var(--sombra-papel);
+  filter: var(--sombra-papel);
 }
 
 .page {
@@ -18,7 +18,8 @@
 }
 
 .cover {
-  padding: clamp(0.75rem, 1.6vw, 1.25rem);
+  padding: clamp(0.875rem, 1.6vw, 1.25rem);
+  clip-path: var(--corte-folha-esq);
 }
 
 .cover .ink {
@@ -39,6 +40,7 @@
   color: var(--papel);
   font-size: clamp(1.75rem, 9cqi, 2.75rem);
   line-height: 0.98;
+  clip-path: var(--corte-c);
   text-align: center;
   overflow-wrap: anywhere;
   print-color-adjust: exact;
@@ -57,7 +59,7 @@
   margin-top: var(--esp-3);
   padding: var(--esp-1) var(--esp-5) var(--esp-2);
   background: var(--barro);
-  clip-path: var(--corte);
+  clip-path: var(--corte-b);
   color: var(--papel);
   font: 900 1.5rem/1 var(--fonte-titulo);
   print-color-adjust: exact;
@@ -84,6 +86,7 @@
 
 .verses {
   position: relative;
+  clip-path: var(--corte-folha-dir);
   display: grid;
   place-content: center;
   padding: var(--esp-6) clamp(1rem, 1.8vw, 2rem);
@@ -172,7 +175,7 @@
   inset: 0 -0.75rem auto;
   height: 2.5rem;
   background: linear-gradient(var(--tinta), #55432f 38%, var(--tinta) 72%);
-  box-shadow: 0 10px 14px -4px rgb(60 34 8 / 55%);
+  clip-path: var(--corte-linha);
   opacity: 0;
   animation: rolo 1100ms cubic-bezier(0.45, 0, 0.2, 1);
   pointer-events: none;
@@ -213,6 +216,14 @@
     grid-template-columns: 1fr;
   }
 
+  .cover {
+    clip-path: var(--corte-folha-cima);
+  }
+
+  .verses {
+    clip-path: var(--corte-folha-baixo);
+  }
+
   .verses::before {
     inset: 0 0 auto;
     width: auto;
@@ -224,7 +235,7 @@
 @media print {
   .folheto {
     display: block;
-    box-shadow: none;
+    filter: none;
   }
 
   .folheto[data-animate] .ink,
@@ -235,6 +246,7 @@
   .page,
   .ink {
     background: none;
+    clip-path: none;
   }
 
   .cover {

@@ -24,12 +24,20 @@
   grid-template-columns: 60px 1fr;
   align-items: center;
   gap: var(--esp-3);
-  padding: var(--esp-1);
+  padding: var(--esp-2);
   background: var(--papel);
-  clip-path: var(--corte);
+  clip-path: var(--corte-a);
   font: 400 1.5rem/1 var(--fonte-titulo);
   cursor: pointer;
   transition: background-color 160ms;
+}
+
+.theme:nth-of-type(even) {
+  clip-path: var(--corte-b);
+}
+
+.theme:nth-of-type(3n) {
+  clip-path: var(--corte-c);
 }
 
 .theme input {
@@ -45,6 +53,7 @@
   height: 60px;
   object-fit: cover;
   background: var(--papel);
+  clip-path: var(--corte-mini);
   mix-blend-mode: multiply;
 }
 
@@ -61,10 +70,14 @@
   mix-blend-mode: normal;
 }
 
-/* O recorte do rótulo esconderia um contorno externo. */
-.theme:has(:focus-visible) {
-  outline: 3px solid var(--barro);
-  outline-offset: -5px;
+/* O recorte esconderia um contorno externo; o foco aparece no nome. */
+.theme:has(:focus-visible) span {
+  text-decoration: underline 4px var(--barro);
+  text-underline-offset: 0.15em;
+}
+
+.theme:has(:checked:focus-visible) span {
+  text-decoration-color: currentColor;
 }
 
 .description {
@@ -86,12 +99,27 @@
   font: 400 1rem/1 var(--fonte-texto);
 }
 
+/* Papel sobre papel: a tira de baixo, em tinta, faz o contorno. */
+.field {
+  padding: 6px;
+  background: var(--tinta);
+  clip-path: var(--corte-b);
+}
+
+.field:focus-within,
+.field:has([aria-invalid='true']) {
+  background: var(--barro);
+}
+
 .seed input {
+  display: block;
   width: 100%;
   padding: var(--esp-2) var(--esp-3);
-  border: 3px solid var(--tinta);
+  border: 0;
   border-radius: 0;
+  outline-color: transparent;
   background: var(--papel);
+  clip-path: var(--corte-linha);
   font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -99,10 +127,6 @@
 .seed input::placeholder {
   color: var(--tinta-suave);
   opacity: 1;
-}
-
-.seed input[aria-invalid='true'] {
-  border-color: var(--barro);
 }
 
 .seed p {
@@ -119,7 +143,7 @@
   padding: var(--esp-3) var(--esp-4) var(--esp-4);
   border: 0;
   background: var(--barro);
-  clip-path: var(--corte);
+  clip-path: var(--corte-c);
   color: var(--papel);
   font: 900 2rem/1 var(--fonte-titulo);
   transition:
@@ -136,17 +160,14 @@
 }
 
 .submit:focus-visible {
-  outline-color: var(--papel);
-  outline-offset: -6px;
+  outline-color: transparent;
+  text-decoration: underline 4px;
+  text-underline-offset: 0.15em;
 }
 
 .submit:disabled {
   background: var(--tinta-suave);
   cursor: default;
-}
-
-.panel [role='alert'] {
-  background: var(--papel);
 }
 
 /* Acompanha a leitura só quando cabe inteiro na tela. */

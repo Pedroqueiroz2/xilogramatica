@@ -2,12 +2,24 @@
   display: grid;
   justify-items: start;
   gap: var(--esp-2);
-  padding: var(--esp-3);
-  border: 2px solid var(--barro);
+  position: relative;
+  isolation: isolate;
+  padding: var(--esp-4) var(--esp-4) var(--esp-5);
+  background: var(--barro);
+  clip-path: var(--corte-c);
   color: var(--barro-escuro);
   font-size: 1rem;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+
+.notice::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  background: var(--papel);
+  clip-path: var(--corte-linha);
 }
 
 .notice button {

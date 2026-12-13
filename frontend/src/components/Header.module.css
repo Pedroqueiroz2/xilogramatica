@@ -50,24 +50,24 @@
 }
 
 .tab:focus-visible {
-  outline-color: var(--papel);
-  outline-offset: -3px;
+  outline-color: transparent;
+  text-decoration: underline 4px;
 }
 
 .tab[aria-current] {
   background: var(--papel);
   color: var(--tinta);
-  clip-path: var(--corte);
+  clip-path: var(--corte-a);
+}
+
+.tab[aria-current]:not(:focus-visible) {
   text-decoration: none;
 }
 
-.tab[aria-current]:focus-visible {
-  outline-color: var(--barro);
-}
-
 .mock {
-  padding: var(--esp-1) var(--esp-4);
+  padding: var(--esp-2) var(--esp-4);
   background: var(--barro);
+  clip-path: var(--corte-faixa);
   text-align: center;
   font-size: 0.9375rem;
 }

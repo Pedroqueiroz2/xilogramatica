@@ -61,17 +61,19 @@ export function GeneratorPanel() {
         <label htmlFor="seed">
           Seed <span>(opcional)</span>
         </label>
-        <input
-          id="seed"
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="Sortear"
-          value={seedInput}
-          onChange={(event) => setSeedInput(event.target.value)}
-          aria-invalid={seedError !== null}
-          aria-describedby="seed-help"
-        />
+        <div className={styles.field}>
+          <input
+            id="seed"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="Sortear"
+            value={seedInput}
+            onChange={(event) => setSeedInput(event.target.value)}
+            aria-invalid={seedError !== null}
+            aria-describedby="seed-help"
+          />
+        </div>
         <p id="seed-help" className={seedError ? styles.seedError : undefined}>
           {seedError ?? 'O mesmo número no mesmo tema repete o cordel.'}
         </p>

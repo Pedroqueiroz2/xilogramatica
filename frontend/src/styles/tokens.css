@@ -22,9 +22,7 @@
   --esp-6: 2rem;
   --esp-7: 3rem;
 
-  /* Contorno torto, como corte feito à mão */
-  --corte: polygon(0.6% 3%, 34% 0, 99.4% 2%, 100% 55%, 99% 98%, 52% 100%, 0.4% 97%, 0 46%);
-
-  --sombra-papel: 0 2px 3px rgb(60 34 8 / 28%), 0 18px 36px -14px rgb(60 34 8 / 55%);
+  /* Segue o recorte; vai em `filter`, no pai do elemento recortado. */
+  --sombra-papel: drop-shadow(0 2px 2px rgb(60 34 8 / 30%)) drop-shadow(0 14px 14px rgb(60 34 8 / 30%));
   --saida: cubic-bezier(0.16, 1, 0.3, 1);
 }

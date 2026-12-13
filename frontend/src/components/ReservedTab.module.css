@@ -1,10 +1,14 @@
+.shadow {
+  max-width: 44rem;
+  filter: var(--sombra-papel);
+}
+
 .sheet {
   display: grid;
   gap: var(--esp-3);
-  max-width: 44rem;
   padding: var(--esp-6);
   background: var(--papel);
-  box-shadow: var(--sombra-papel);
+  clip-path: var(--corte-folha);
 }
 
 .sheet h2 {

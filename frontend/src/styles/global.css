@@ -3,6 +3,7 @@
 @import '@fontsource/averia-serif-libre/latin-400.css';
 @import '@fontsource/averia-serif-libre/latin-700.css';
 @import './tokens.css';
+@import './recortes.css';
 
 *,
 *::before,
