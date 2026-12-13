@@ -1,0 +1,94 @@
+@import '@fontsource/londrina-solid/latin-400.css';
+@import '@fontsource/londrina-solid/latin-900.css';
+@import '@fontsource/averia-serif-libre/latin-400.css';
+@import '@fontsource/averia-serif-libre/latin-700.css';
+@import './tokens.css';
+@import './recortes.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scrollbar-color: var(--tinta) var(--kraft);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--kraft) url('../assets/kraft.svg');
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 var(--fonte-texto);
+  accent-color: var(--barro);
+  caret-color: var(--barro);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 900;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--barro-escuro);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  background: var(--barro);
+  color: var(--papel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--barro);
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: var(--esp-6) clamp(1rem, 3vw, 2.5rem) var(--esp-7);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    min-height: 0;
+    background: none;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+}

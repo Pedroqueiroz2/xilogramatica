@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Ambiente local
+.env
+.env.*
+!.env.example
+
+# Testes e logs
+coverage/
+*.log
+
+# Material de apoio (imagens de terceiros, não publicar)
+Referencias/
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+.layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.result {
+  display: grid;
+  gap: var(--esp-4);
+  scroll-margin-top: var(--esp-4);
+}
+
+@media (max-width: 80rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-6);
+  }
+}
+
+@media print {
+  .layout,
+  .result {
+    display: block;
+  }
+}
