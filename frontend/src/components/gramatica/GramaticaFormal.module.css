@@ -1,0 +1,243 @@
+.gramatica {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.sombra {
+  filter: var(--sombra-papel);
+}
+
+.folha {
+  display: grid;
+  gap: var(--esp-5);
+  padding: var(--esp-6);
+  background: var(--papel);
+  clip-path: var(--corte-folha);
+}
+
+.tupla {
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--esp-3);
+}
+
+.metricas > div {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+  background: var(--tinta) url('../../assets/sulcos.svg');
+  clip-path: var(--corte-c);
+  color: var(--papel);
+}
+
+.metricas > div:nth-child(even) {
+  clip-path: var(--corte-b);
+}
+
+.metricas dt {
+  font: 400 1.125rem/1 var(--fonte-titulo);
+  color: var(--kraft);
+}
+
+.metricas dd {
+  font: 900 2.5rem/1 var(--fonte-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O símbolo inicial, em etiqueta clara sobre a tinta. */
+.metricas dd > * {
+  background: var(--barro);
+  font-size: 1.5rem;
+}
+
+.conjuntos {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.conjuntos > div {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.conjuntos dt {
+  font: 900 1.5rem/1 var(--fonte-titulo);
+}
+
+.conjuntos dd {
+  display: flex;
+  align-items: start;
+  gap: var(--esp-1);
+}
+
+.chave {
+  font: 400 1.75rem/1.1 var(--fonte-titulo);
+  color: var(--barro);
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-1) var(--esp-2);
+  max-height: 11rem;
+  overflow-y: auto;
+  padding: var(--esp-1) var(--esp-1) var(--esp-1) 0;
+  scrollbar-color: var(--tinta-suave) var(--papel-sombra);
+}
+
+.resto {
+  color: var(--tinta-suave);
+  font-style: italic;
+}
+
+.producoes {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+/* A busca acompanha a rolagem da lista longa. */
+.busca {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(14rem, 26rem) 1fr;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-4);
+  padding: var(--esp-3) 0;
+  background: var(--kraft) url('../../assets/kraft.svg');
+  background-attachment: fixed;
+}
+
+.busca h2 {
+  font-size: 2rem;
+}
+
+.campo {
+  padding: 5px;
+  background: var(--tinta);
+  clip-path: var(--corte-b);
+}
+
+.campo:focus-within {
+  background: var(--barro);
+}
+
+.campo input {
+  display: block;
+  width: 100%;
+  padding: var(--esp-2) var(--esp-3);
+  border: 0;
+  border-radius: 0;
+  outline-color: transparent;
+  background: var(--papel);
+  clip-path: var(--corte-linha);
+}
+
+.campo input::placeholder {
+  color: var(--tinta-suave);
+  opacity: 1;
+}
+
+.contagem {
+  font-size: 0.9375rem;
+  color: var(--tinta-suave);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.regras {
+  margin: 0;
+  padding: var(--esp-4) var(--esp-5);
+  list-style: none;
+  background: var(--papel);
+  clip-path: var(--corte-folha);
+}
+
+.regra {
+  display: grid;
+  grid-template-columns: minmax(12rem, max-content) minmax(0, 1fr);
+  gap: var(--esp-3);
+  padding: var(--esp-2) var(--esp-2);
+  border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 25%, transparent);
+  scroll-margin: 6rem;
+}
+
+.regra:last-child {
+  border-bottom: 0;
+}
+
+.regra:focus {
+  outline: none;
+}
+
+.alvo {
+  animation: carimbo 1.6s var(--saida);
+}
+
+@keyframes carimbo {
+  from {
+    background: color-mix(in srgb, var(--barro) 45%, var(--papel));
+  }
+}
+
+.lhs {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.alternativas {
+  display: grid;
+  gap: var(--esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alternativas > li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+}
+
+.barra {
+  margin-left: -1rem;
+  color: var(--barro);
+  font: 900 1.125rem/1 var(--fonte-titulo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alvo {
+    animation: none;
+    background: color-mix(in srgb, var(--barro) 18%, var(--papel));
+  }
+}
+
+@media (max-width: 48rem) {
+  .busca {
+    grid-template-columns: 1fr;
+  }
+
+  .regra {
+    grid-template-columns: 1fr;
+  }
+
+  .barra {
+    margin-left: 0;
+  }
+}

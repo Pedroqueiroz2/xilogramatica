@@ -1,0 +1,44 @@
+.naoTerminal {
+  display: inline-block;
+  padding: 0.1em 0.55em 0.2em;
+  border: 0;
+  background: var(--tinta);
+  clip-path: var(--corte-mini);
+  color: var(--papel);
+  font: 400 0.95em/1.2 var(--fonte-titulo);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+button.naoTerminal {
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+button.naoTerminal:hover {
+  background: var(--barro);
+}
+
+button.naoTerminal:focus-visible {
+  outline-color: transparent;
+  background: var(--barro);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.15em;
+}
+
+.terminal {
+  white-space: pre-wrap;
+}
+
+.lado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-1) var(--esp-2);
+  min-width: 0;
+}
+
+.seta {
+  color: var(--barro);
+  font: 900 1.25em/1 var(--fonte-titulo);
+}
