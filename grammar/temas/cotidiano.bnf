@@ -1,0 +1,325 @@
+# ============================================================================
+# XILOGRAMÁTICA — Tema: Cotidiano
+# ============================================================================
+@meta name "Cotidiano"
+@meta description "Cenas do dia a dia: feira, cidade, trabalho, aperreio e humor do povo trabalhador."
+@include "../base.bnf"
+
+# ----------------------------------------------------------------------------
+# 1. Título Composicional
+# ----------------------------------------------------------------------------
+<Titulo> ::= "A Peleja de " <Heroi> " contra " <Antagonista>
+           | "A Labuta de " <Heroi> " nas Ruas " <Lugar_Titulo>
+           | "O Desafio de " <Heroi> " diante de " <Antagonista>
+           | "As Trapalhadas de " <Heroi> " nas Bandas " <Lugar_Titulo>
+
+# ----------------------------------------------------------------------------
+# 2. Léxico Composicional do Cotidiano
+# ----------------------------------------------------------------------------
+<Heroi> ::= "Seu Zé Pipoqueiro"
+          | "Chico Motorista"
+          | "Tonho Feirante"
+          | "Biu da Padaria"
+          | "Mané Ambulante"
+
+<Antagonista> ::= "Patrão Avarento"
+                | "Fiscal Ranzinza"
+                | "Agiota Sorrateiro"
+                | "Boleto Vencido"
+                | "Engarrafamento Sem Fim"
+
+<Lugar_Titulo> ::= "do Mercado"
+                 | "da Feira Livre"
+                 | "do Centro"
+                 | "da Periferia"
+                 | "do Subúrbio"
+
+<Lugar_Prep> ::= "na feira livre"
+               | "no ponto de ônibus"
+               | "na esquina do bairro"
+               | "no mercado central"
+               | "na fila do banco"
+
+<Objeto_Heroi> ::= "seu carrinho de mão"
+                 | "sua marmita amassada"
+                 | "seu boné desbotado"
+                 | "sua sacola de feira"
+                 | "seu radinho de pilha"
+
+<Cenario_Cotidiano> ::= "o sol quente da avenida"
+                      | "a buzina dos carros"
+                      | "o barulho da cidade"
+                      | "o ônibus apertado"
+                      | "a fila que não anda"
+
+<Qualidade_Heroi> ::= "de bom humor sem fim"
+                    | "de palavra verdadeira"
+                    | "de suor e paciência"
+                    | "de sorriso no rosto"
+                    | "de jeito trabalhador"
+
+<Ameaca_Cotidiano> ::= "a carestia do feijão"
+                     | "a conta sem pagar"
+                     | "o aluguel atrasado"
+                     | "a pressa da cidade"
+                     | "o preço lá nas alturas"
+
+<Instrumento_Peleja> ::= "no grito de pregoeiro"
+                       | "na lábia de vendedor"
+                       | "na piada bem contada"
+                       | "no jogo de cintura"
+                       | "no improviso da feira"
+
+<Festa_Vitoria> ::= "o forró de sexta-feira"
+                  | "a gargalhada da vizinhança"
+                  | "o churrasco na calçada"
+                  | "o samba de fim de tarde"
+                  | "a alegria da feira"
+
+# ----------------------------------------------------------------------------
+# 3. Pools Disjuntos de Terminações de Rima (6 famílias x 3 slots)
+# ----------------------------------------------------------------------------
+# Família -AO
+<Rima_AO_1> ::= "calçadão" | "quarteirão" | "balcão" | "salão"
+<Rima_AO_2> ::= "disposição" | "animação" | "dedicação" | "devoção"
+<Rima_AO_3> ::= "lição" | "razão" | "solução" | "diversão"
+
+# Família -AR
+<Rima_AR_1> ::= "trabalhar" | "batalhar" | "madrugar" | "negociar"
+<Rima_AR_2> ::= "enfrentar" | "aguentar" | "suportar" | "encarar"
+<Rima_AR_3> ::= "comemorar" | "festejar" | "gargalhar" | "descansar"
+
+# Família -OR
+<Rima_OR_1> ::= "vendedor" | "trabalhador" | "batalhador" | "lutador"
+<Rima_OR_2> ::= "suor" | "valor" | "vigor" | "humor"
+<Rima_OR_3> ::= "amor" | "louvor" | "calor" | "fervor"
+
+# Família -IA
+<Rima_IA_1> ::= "correria" | "freguesia" | "gritaria" | "folia"
+<Rima_IA_2> ::= "valentia" | "ousadia" | "teimosia" | "energia"
+<Rima_IA_3> ::= "alegria" | "cortesia" | "harmonia" | "simpatia"
+
+# Família -ER
+<Rima_ER_1> ::= "viver" | "vender" | "crescer" | "correr"
+<Rima_ER_2> ::= "defender" | "proteger" | "socorrer" | "atender"
+<Rima_ER_3> ::= "amanhecer" | "anoitecer" | "acontecer" | "florescer"
+
+# Família -ADO
+<Rima_ADO_1> ::= "afamado" | "arretado" | "animado" | "estimado"
+<Rima_ADO_2> ::= "endividado" | "apertado" | "cobrado" | "atrasado"
+<Rima_ADO_3> ::= "lembrado" | "festejado" | "aclamado" | "celebrado"
+
+# ----------------------------------------------------------------------------
+# 4. Versos Livres Narrativos por Ato (Versos C e D)
+# ----------------------------------------------------------------------------
+<Apres_C> ::= "Que labutava todo dia " <Lugar_Prep>
+            | "Conhecido pela turma " <Lugar_Prep>
+            | "Sempre firme ao enfrentar " <Cenario_Cotidiano>
+
+<Apres_D> ::= "Levando " <Objeto_Heroi> " pela rua"
+            | "Sendo um homem " <Qualidade_Heroi>
+            | "Querido por todo mundo " <Lugar_Prep>
+
+<Conf_C> ::= "Espalhando " <Ameaca_Cotidiano> " pelo bairro"
+           | "Trazendo " <Ameaca_Cotidiano> " sem piedade"
+           | "Aperreando quem estava " <Lugar_Prep>
+
+<Conf_D> ::= "Vendo " <Cenario_Cotidiano> " no caminho"
+           | "Ouvindo a reclamação " <Lugar_Prep>
+           | "Sem deixar sobrar um trocado no bolso"
+
+<Pel_C> ::= "Cada resposta ressoava " <Instrumento_Peleja>
+          | "A vizinhança assistia " <Lugar_Prep>
+          | "Segurando " <Objeto_Heroi> " com firmeza"
+
+<Pel_D> ::= "Mostrando ser um sujeito " <Qualidade_Heroi>
+          | "Enquanto " <Antagonista> " perdia a pose"
+          | "Mais alto que " <Cenario_Cotidiano>
+
+<Desf_C> ::= "Espalhou-se " <Festa_Vitoria> " pela rua"
+           | "Voltou a esperança " <Lugar_Prep>
+           | "Todo o bairro celebrou com " <Festa_Vitoria>
+
+<Desf_D> ::= "Lembrando a coragem de " <Heroi>
+           | "Pois quem vive " <Qualidade_Heroi>
+           | "E até hoje se comenta " <Festa_Vitoria>
+
+# ----------------------------------------------------------------------------
+# 5. Versos Rimados — ATO 1: Apresentação
+# ----------------------------------------------------------------------------
+<Apres_B1_AO> ::= "Vou contar de " <Heroi> " neste " <Rima_AO_1>
+                | "Trabalhava " <Heroi> " no " <Rima_AO_1>
+<Apres_B2_AO> ::= "Que levava a vida com " <Rima_AO_2>
+                | "Sempre cheio de humor e " <Rima_AO_2>
+<Apres_B3_AO> ::= "Tirando de cada tombo uma " <Rima_AO_3>
+                | "Fazendo do seu trabalho a " <Rima_AO_3>
+
+<Apres_B1_AR> ::= "Veja " <Heroi> " pronto a " <Rima_AR_1>
+                | "Nasceu " <Heroi> " feito pra " <Rima_AR_1>
+<Apres_B2_AR> ::= "Pronto sempre pra tudo " <Rima_AR_2>
+                | "Com coragem pra o batente " <Rima_AR_2>
+<Apres_B3_AR> ::= "E no sábado à noite " <Rima_AR_3>
+                | "Sem perder a vontade de " <Rima_AR_3>
+
+<Apres_B1_OR> ::= "Trago a saga de " <Heroi> ", bom " <Rima_OR_1>
+                | "Eis a vida de " <Heroi> ", grande " <Rima_OR_1>
+<Apres_B2_OR> ::= "Que ganhava o pão com " <Rima_OR_2>
+                | "Que levava pra labuta o seu " <Rima_OR_2>
+<Apres_B3_OR> ::= "Recebendo da sua gente o " <Rima_OR_3>
+                | "Dando ao bairro todo o seu " <Rima_OR_3>
+
+<Apres_B1_IA> ::= "Se falava de " <Heroi> " na " <Rima_IA_1>
+                | "Vou contar de " <Heroi> " a " <Rima_IA_1>
+<Apres_B2_IA> ::= "Pois mostrava a cada dia " <Rima_IA_2>
+                | "Tinha de sobra no peito " <Rima_IA_2>
+<Apres_B3_IA> ::= "Espalhando pela rua " <Rima_IA_3>
+                | "Trazendo pra vizinhança " <Rima_IA_3>
+
+<Apres_B1_ER> ::= "Aprendeu " <Heroi> " cedo a " <Rima_ER_1>
+                | "Gostava " <Heroi> " de " <Rima_ER_1>
+<Apres_B2_ER> ::= "Sua gente e seu freguês " <Rima_ER_2>
+                | "Os vizinhos e os amigos " <Rima_ER_2>
+<Apres_B3_ER> ::= "Vendo cada novo dia " <Rima_ER_3>
+                | "Esperando a sua sorte " <Rima_ER_3>
+
+<Apres_B1_ADO> ::= "Era " <Heroi> " um cabra " <Rima_ADO_1>
+                 | "Foi " <Heroi> " no bairro " <Rima_ADO_1>
+<Apres_B2_ADO> ::= "Mesmo andando sempre " <Rima_ADO_2>
+                 | "Nunca reclamava estando " <Rima_ADO_2>
+<Apres_B3_ADO> ::= "Pelo povo do lugar " <Rima_ADO_3>
+                 | "Em toda esquina da vila " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 6. Versos Rimados — ATO 2: Conflito
+# ----------------------------------------------------------------------------
+<Conf_B1_AO> ::= "Surgiu " <Antagonista> " nesse " <Rima_AO_1>
+               | "Chegou " <Antagonista> " no " <Rima_AO_1>
+<Conf_B2_AO> ::= "Tirando de todo mundo a " <Rima_AO_2>
+               | "Desanimando quem tinha " <Rima_AO_2>
+<Conf_B3_AO> ::= "Quis tirar do nosso povo a " <Rima_AO_3>
+               | "Sem ninguém achar a " <Rima_AO_3>
+
+<Conf_B1_AR> ::= "Quis " <Antagonista> " impedir de " <Rima_AR_1>
+               | "Não deixava ninguém " <Rima_AR_1>
+<Conf_B2_AR> ::= "E jurou que " <Heroi> " não ia " <Rima_AR_2>
+               | "Era duro de se " <Rima_AR_2>
+<Conf_B3_AR> ::= "Sem deixar ninguém mais " <Rima_AR_3>
+               | "Nem um domingo pra " <Rima_AR_3>
+
+<Conf_B1_OR> ::= "Afrontou " <Antagonista> " o " <Rima_OR_1>
+               | "Perseguiu " <Antagonista> " o " <Rima_OR_1>
+<Conf_B2_OR> ::= "Desprezando o seu trabalho e " <Rima_OR_2>
+               | "Zombando do seu esforço e " <Rima_OR_2>
+<Conf_B3_OR> ::= "Apagando do bairro o " <Rima_OR_3>
+               | "Desprezando da vizinhança o " <Rima_OR_3>
+
+<Conf_B1_IA> ::= "Bagunçou " <Antagonista> " a " <Rima_IA_1>
+               | "Atrapalhou " <Antagonista> " a " <Rima_IA_1>
+<Conf_B2_IA> ::= "Provocando de " <Heroi> " a " <Rima_IA_2>
+               | "Testando do nosso herói a " <Rima_IA_2>
+<Conf_B3_IA> ::= "E tentou roubar do povo a " <Rima_IA_3>
+               | "Acabando com a " <Rima_IA_3>
+
+<Conf_B1_ER> ::= "Quis " <Antagonista> " proibir de " <Rima_ER_1>
+               | "Ninguém mais podia " <Rima_ER_1>
+<Conf_B2_ER> ::= "Mas " <Heroi> " jurou o povo " <Rima_ER_2>
+               | "E " <Heroi> " saiu pra os seus " <Rima_ER_2>
+<Conf_B3_ER> ::= "Antes mesmo de a feira " <Rima_ER_3>
+               | "Sem esperar o bairro " <Rima_ER_3>
+
+<Conf_B1_ADO> ::= "Afrontou o cabra tão " <Rima_ADO_1>
+                | "Quis derrubar o herói " <Rima_ADO_1>
+<Conf_B2_ADO> ::= "Ficando o povo todo " <Rima_ADO_2>
+                | "Deixando cada vizinho " <Rima_ADO_2>
+<Conf_B3_ADO> ::= "Sem saber que o bem seria " <Rima_ADO_3>
+                | "Antes de o nosso herói ser " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 7. Versos Rimados — ATO 3: Peleja
+# ----------------------------------------------------------------------------
+<Pel_B1_AO> ::= "Tremeu o chão do " <Rima_AO_1>
+              | "Ecoou o desafio pelo " <Rima_AO_1>
+<Pel_B2_AO> ::= "Com " <Heroi> " lutando com " <Rima_AO_2>
+              | "Cada resposta cheia de " <Rima_AO_2>
+<Pel_B3_AO> ::= "E o mal não resistiu à " <Rima_AO_3>
+              | "Dobrou-se " <Antagonista> " à " <Rima_AO_3>
+
+<Pel_B1_AR> ::= "Entrou " <Heroi> " disposto a " <Rima_AR_1>
+              | "Viu-se " <Heroi> " sem parar de " <Rima_AR_1>
+<Pel_B2_AR> ::= "Pronto pra " <Antagonista> " " <Rima_AR_2>
+              | "Sem medo de o desafio " <Rima_AR_2>
+<Pel_B3_AR> ::= "E na frente da plateia " <Rima_AR_3>
+              | "Até a vizinhança " <Rima_AR_3>
+
+<Pel_B1_OR> ::= "Não tremeu nem um segundo o " <Rima_OR_1>
+              | "Respondeu à altura o " <Rima_OR_1>
+<Pel_B2_OR> ::= "Rebatendo cada ataque com " <Rima_OR_2>
+              | "Demonstrando na peleja o " <Rima_OR_2>
+<Pel_B3_OR> ::= "Arrancando da plateia o " <Rima_OR_3>
+              | "Recebendo do público o " <Rima_OR_3>
+
+<Pel_B1_IA> ::= "Parou pra assistir toda a " <Rima_IA_1>
+              | "Fez " <Heroi> " da peleja " <Rima_IA_1>
+<Pel_B2_IA> ::= "Superando o inimigo em " <Rima_IA_2>
+              | "Desarmando " <Antagonista> " com " <Rima_IA_2>
+<Pel_B3_IA> ::= "Devolvendo à rua a " <Rima_IA_3>
+              | "Trazendo de volta a " <Rima_IA_3>
+
+<Pel_B1_ER> ::= "Mostrou " <Heroi> " que sabia " <Rima_ER_1>
+              | "Entrou " <Heroi> " com gana de " <Rima_ER_1>
+<Pel_B2_ER> ::= "Com firmeza o seu povo " <Rima_ER_2>
+              | "Disposto a sua gente " <Rima_ER_2>
+<Pel_B3_ER> ::= "Fazendo a esperança enfim " <Rima_ER_3>
+              | "Vendo um novo tempo ali " <Rima_ER_3>
+
+<Pel_B1_ADO> ::= "Mostrou " <Heroi> " porque é " <Rima_ADO_1>
+               | "Brilhou " <Heroi> " firme e " <Rima_ADO_1>
+<Pel_B2_ADO> ::= "Mesmo estando na peleja " <Rima_ADO_2>
+               | "Mesmo sendo tão " <Rima_ADO_2>
+<Pel_B3_ADO> ::= "E saiu daquele duelo " <Rima_ADO_3>
+               | "Pela rua inteira " <Rima_ADO_3>
+
+# ----------------------------------------------------------------------------
+# 8. Versos Rimados — ATO 4: Desfecho e Moral
+# ----------------------------------------------------------------------------
+<Desf_B1_AO> ::= "Voltou a paz para o " <Rima_AO_1>
+               | "Teve festa no " <Rima_AO_1>
+<Desf_B2_AO> ::= "Com gratidão, fé firme e " <Rima_AO_2>
+               | "Cantando juntos com " <Rima_AO_2>
+<Desf_B3_AO> ::= "Que este folheto nos deixe a " <Rima_AO_3>
+               | "Pois rir é sempre a melhor " <Rima_AO_3>
+
+<Desf_B1_AR> ::= "Pôde o povo em paz " <Rima_AR_1>
+               | "Voltou o bairro inteiro a " <Rima_AR_1>
+<Desf_B2_AR> ::= "Sabendo que unido pode " <Rima_AR_2>
+               | "Que a vida a gente tem que " <Rima_AR_2>
+<Desf_B3_AR> ::= "Pra vitória de " <Heroi> " " <Rima_AR_3>
+               | "Todo mundo foi " <Rima_AR_3>
+
+<Desf_B1_OR> ::= "Ficou na história o nome do " <Rima_OR_1>
+               | "Brilhou pra sempre o bravo " <Rima_OR_1>
+<Desf_B2_OR> ::= "Ensinando que vence o " <Rima_OR_2>
+               | "Que se vence com " <Rima_OR_2>
+<Desf_B3_OR> ::= "Cantando a vida com fé e " <Rima_OR_3>
+               | "Deixando na rua o " <Rima_OR_3>
+
+<Desf_B1_IA> ::= "Ecoou pela cidade a " <Rima_IA_1>
+               | "Ficou gravada em verso a " <Rima_IA_1>
+<Desf_B2_IA> ::= "A lição de coragem e " <Rima_IA_2>
+               | "De quem vence o mal com " <Rima_IA_2>
+<Desf_B3_IA> ::= "Deixando ao leitor paz e " <Rima_IA_3>
+               | "Com muita festa e " <Rima_IA_3>
+
+<Desf_B1_ER> ::= "Voltou o povo em paz a " <Rima_ER_1>
+               | "Pôde a feira de novo " <Rima_ER_1>
+<Desf_B2_ER> ::= "Sabendo o pobre e o justo " <Rima_ER_2>
+               | "Ensinando o povo a se " <Rima_ER_2>
+<Desf_B3_ER> ::= "Vendo a vida do povo " <Rima_ER_3>
+               | "Vendo a feira outra vez " <Rima_ER_3>
+
+<Desf_B1_ADO> ::= "Ficou " <Heroi> " pra sempre " <Rima_ADO_1>
+                | "Segue " <Heroi> " no bairro " <Rima_ADO_1>
+<Desf_B2_ADO> ::= "Nunca mais o povo foi " <Rima_ADO_2>
+                | "Sem que ninguém fosse ali " <Rima_ADO_2>
+<Desf_B3_ADO> ::= "E este cordel será sempre " <Rima_ADO_3>
+                | "Em toda feira do norte " <Rima_ADO_3>
